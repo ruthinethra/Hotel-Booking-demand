@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sample-driven hotel booking demand analytics dashboard.">
+  <title>Hotel Booking Demand | Analytics</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Hotel analytics home"><span class="brand-mark">H</span> Staywise <span class="brand-divider">/</span> Analytics</a>
+      <span class="sample-badge">Prototype · 10-row sample</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">HOSPITALITY INTELLIGENCE</p>
+      <h1>Hotel booking demand</h1>
+      <p class="subtitle">A focused snapshot of reservations, cancellations, and guest demand.</p>
+      <p class="notice"><strong>Sample limitation</strong> These metrics describe only the first 10 rows of the supplied dataset. Treat all findings as illustrative, not representative of the full business.</p>
+    </section>
+
+    <section id="error" class="error-card" role="alert" hidden></section>
+    <section id="loading" class="loading-card" aria-live="polite">Loading booking data…</section>
+
+    <div id="dashboard" hidden>
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card"><p>Bookings in sample</p><strong id="bookings">—</strong><span>Rows analyzed</span></article>
+        <article class="kpi-card"><p>Cancellation rate</p><strong id="cancellation-rate">—</strong><span id="canceled-count">— canceled bookings</span></article>
+        <article class="kpi-card"><p>Average daily rate</p><strong id="average-adr">—</strong><span>ADR from available rows</span></article>
+        <article class="kpi-card"><p>Average lead time</p><strong id="lead-time">—</strong><span>Days between booking and arrival</span></article>
+      </section>
+
+      <section class="chart-grid" aria-label="Booking breakdown charts">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">BOOKING OUTCOME</p><h2>Cancellation status</h2></div></div><div id="cancellation-chart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PROPERTY MIX</p><h2>Bookings by hotel</h2></div></div><div id="hotel-chart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ACQUISITION</p><h2>Market segments</h2></div></div><div id="segment-chart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STAY DETAILS</p><h2>Average stay length</h2></div></div><div class="stay-summary"><strong id="stay-length">—</strong><span>nights per booking on average</span></div><p class="panel-note">Calculated from weekday and weekend nights combined.</p></article>
+      </section>
+
+      <section class="panel quality-panel">
+        <div class="panel-heading"><div><p class="eyebrow">DATA HEALTH</p><h2>Missing values in sample</h2></div><span id="missing-total" class="quality-total">—</span></div>
+        <p id="quality-summary" class="quality-summary"></p>
+        <ul id="missing-list" class="missing-list"></ul>
+      </section>
+      <footer>Hotel Booking Demand Analytics <span>·</span> Local prototype</footer>
+    </div>
+  </main>
+</body>
+</html>
